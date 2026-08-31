@@ -1,187 +1,266 @@
 /* ============================================================
    FitFlow — Complete Application Logic
-   Science-backed 4-day split with menstrual cycle sync
+   Personalized for Mili · Soothing Sage & Blush · Zero Emojis
+   Evidence-based 4-Day Split with Adaptive Cycle Synchronization
    ============================================================ */
 
 'use strict';
 
 /* ============================================================
-   1. EXERCISE DATABASE
+   1. EXERCISE DATABASE (Hourglass Aesthetic & Metabolic Demand)
    ============================================================ */
 const WORKOUTS = [
   {
-    name: 'Lower A — Glute & Hamstring',
-    emoji: '🍑',
-    muscles: 'Glutes · Hamstrings · Core',
+    name: 'Lower A — Glutes & Hamstrings',
+    shortName: 'Lower A',
+    focus: 'Gluteus Maximus · Hamstrings · Posterior Chain',
     exercises: [
-      { name: 'Barbell Hip Thrust',        sets: 4, reps: '8-12',    rest: 150, cat: 'compound', cue: 'Chin tucked, ribs down. 1-sec hard squeeze at the top.' },
-      { name: 'Romanian Deadlift',          sets: 3, reps: '8-10',    rest: 120, cat: 'compound', cue: 'Soft knees, push hips back. Feel deep hamstring stretch.' },
-      { name: 'Bulgarian Split Squat',      sets: 3, reps: '10-12/leg', rest: 90,  cat: 'compound', cue: 'Forward torso lean to shift load into glutes.' },
-      { name: 'Lying Hamstring Curl',       sets: 3, reps: '12-15',   rest: 75,  cat: 'isolation', cue: 'Dorsiflex toes, control the eccentric slowly.' },
-      { name: 'Cable Glute Kickback',       sets: 3, reps: '15-20/leg', rest: 45,  cat: 'isolation', cue: 'Kick diagonally at 30-45° for upper glute fibers.' },
+      { name: 'Barbell Hip Thrust',         sets: 4, reps: '8-12',    targetReps: 12, rest: 150, cat: 'compound',  cue: 'Keep chin tucked and ribs down. Hold a 1-second squeeze at peak contraction.' },
+      { name: 'Romanian Deadlift',          sets: 3, reps: '8-10',    targetReps: 10, rest: 120, cat: 'compound',  cue: 'Soft knees, push your hips back toward the wall. Feel the deep stretch in your hamstrings.' },
+      { name: 'Bulgarian Split Squat',      sets: 3, reps: '10-12',   targetReps: 12, rest: 90,  cat: 'compound',  cue: 'Lean your torso slightly forward to shift the load directly into your glutes.' },
+      { name: 'Lying Hamstring Curl',       sets: 3, reps: '12-15',   targetReps: 15, rest: 75,  cat: 'isolation', cue: 'Dorsiflex your toes toward your shins. Control the eccentric lowering phase slowly.' },
+      { name: 'Cable Glute Kickback',       sets: 3, reps: '15-20',   targetReps: 20, rest: 45,  cat: 'isolation', cue: 'Kick diagonally outward at 30-45 degrees to target upper glute fibers.' },
     ]
   },
   {
-    name: 'Upper A — Back & Shoulders',
-    emoji: '🦋',
-    muscles: 'Lats · Delts · Chest · Core',
+    name: 'Upper A — Back & Lateral Delts',
+    shortName: 'Upper A',
+    focus: 'Lats · Lateral Delts · Upper Chest · Core',
     exercises: [
-      { name: 'Lat Pulldown (Neutral)',     sets: 4, reps: '8-10',    rest: 120, cat: 'compound', cue: 'Drive elbows into your back pockets. Full stretch at top.' },
-      { name: 'Incline DB Bench Press',     sets: 3, reps: '10-12',   rest: 90,  cat: 'compound', cue: 'Retract shoulder blades. Controlled tempo.' },
-      { name: 'Single-Arm DB Row',          sets: 3, reps: '10-12/arm', rest: 75,  cat: 'compound', cue: 'Full scapular stretch at bottom, row to hip.' },
-      { name: 'DB Lateral Raise',           sets: 4, reps: '12-15',   rest: 60,  cat: 'isolation', cue: 'Lead with elbows. Slight forward lean for medial delt.' },
-      { name: 'Face Pulls',                 sets: 3, reps: '15-20',   rest: 60,  cat: 'isolation', cue: 'External rotation at the end. Rear delts + rotator cuff.' },
-      { name: 'Plank Hold',                 sets: 3, reps: '45-60s',  rest: 45,  cat: 'isolation', cue: 'Pull belly button to spine. Breathe steadily.' },
+      { name: 'Neutral-Grip Lat Pulldown',  sets: 4, reps: '8-10',    targetReps: 10, rest: 120, cat: 'compound',  cue: 'Drive your elbows down into your back pockets. Focus on a full lat stretch at the top.' },
+      { name: 'Incline Dumbbell Press (30°)',sets: 3, reps: '10-12',  targetReps: 12, rest: 90,  cat: 'compound',  cue: 'Retract your shoulder blades. Lower dumbbells with control to upper chest level.' },
+      { name: 'Single-Arm Dumbbell Row',    sets: 3, reps: '10-12',   targetReps: 12, rest: 75,  cat: 'compound',  cue: 'Allow a full stretch at the bottom, then pull your elbow back toward your hip.' },
+      { name: 'Dumbbell Lateral Raise',     sets: 4, reps: '12-15',   targetReps: 15, rest: 60,  cat: 'isolation', cue: 'Lead with your elbows in the scapular plane (15 degrees forward) for rounded shoulders.' },
+      { name: 'Rope Face Pull',             sets: 3, reps: '15-20',   targetReps: 20, rest: 60,  cat: 'isolation', cue: 'Pull toward eye level with external rotation at the end. Great for posture and rear delts.' },
+      { name: 'Transverse Plank Hold',      sets: 3, reps: '45-60s',  targetReps: 60, rest: 45,  cat: 'isolation', cue: 'Pull your belly button toward your spine to engage the deep transverse abdominis.' },
     ]
   },
   {
-    name: 'Lower B — Glute Med & Quads',
-    emoji: '🔥',
-    muscles: 'Glute Medius · Quads · Core',
+    name: 'Lower B — Glute Medius & Quads',
+    shortName: 'Lower B',
+    focus: 'Gluteus Medius · Quadriceps · Hip Stabilizers',
     exercises: [
-      { name: 'Kas Glute Bridge',           sets: 4, reps: '10-12',   rest: 120, cat: 'compound', cue: 'Small range of motion. Isolate the hip lockout squeeze.' },
-      { name: 'Heel-Elevated Goblet Squat', sets: 3, reps: '10-12',   rest: 120, cat: 'compound', cue: 'Deep knee flexion. Keep torso upright for quad emphasis.' },
-      { name: 'Deficit Reverse Lunge',      sets: 3, reps: '10-12/leg', rest: 90,  cat: 'compound', cue: 'Step back from a 2-3" block. Increased ROM at the hip.' },
-      { name: 'Seated Hip Abduction',       sets: 3, reps: '15+15',   rest: 60,  cat: 'isolation', cue: '15 reps leaning forward + 15 upright (drop set).' },
-      { name: 'Back Extension (Glute Bias)',sets: 3, reps: '12-15',   rest: 60,  cat: 'isolation', cue: 'Feet flared 45°, round upper back to isolate glutes.' },
+      { name: 'Kas Glute Bridge',           sets: 4, reps: '10-12',   targetReps: 12, rest: 120, cat: 'compound',  cue: 'Use a compact range of motion focused entirely on the upper lockout squeeze.' },
+      { name: 'Heel-Elevated Goblet Squat', sets: 3, reps: '10-12',   targetReps: 12, rest: 120, cat: 'compound',  cue: 'Elevate heels on plates. Maintain an upright torso for quad development and knee health.' },
+      { name: 'Deficit Reverse Lunge',      sets: 3, reps: '10-12',   targetReps: 12, rest: 90,  cat: 'compound',  cue: 'Step back from a low elevation to increase the active range of motion at the hip.' },
+      { name: 'Seated Hip Abduction',       sets: 3, reps: '15+15',   targetReps: 30, rest: 60,  cat: 'isolation', cue: 'Perform 15 reps leaning forward, followed immediately by 15 reps upright.' },
+      { name: 'Glute-Biased Back Extension',sets: 3, reps: '12-15',   targetReps: 15, rest: 60,  cat: 'isolation', cue: 'Flare feet out 45 degrees and slightly round upper back to isolate glute extension.' },
     ]
   },
   {
     name: 'Upper B — Shoulders & Arms',
-    emoji: '💪',
-    muscles: 'Shoulders · Back · Arms · Core',
+    shortName: 'Upper B',
+    focus: 'Delts · Upper Back · Triceps · Biceps · Core',
     exercises: [
-      { name: 'DB Overhead Press',          sets: 3, reps: '8-10',    rest: 120, cat: 'compound', cue: 'Core braced, full lockout. Don\'t hyperextend lower back.' },
-      { name: 'Seated Cable Row (Wide)',     sets: 3, reps: '10-12',   rest: 90,  cat: 'compound', cue: 'Elbows flared 45°. Squeeze shoulder blades together.' },
-      { name: 'Cable Lateral Raise',        sets: 4, reps: '12-15',   rest: 60,  cat: 'isolation', cue: 'Continuous tension through full range of motion.' },
-      { name: 'Incline Rear Delt Fly',      sets: 3, reps: '15-20',   rest: 60,  cat: 'isolation', cue: 'Chest on bench, keep traps relaxed. Pure rear delt.' },
-      { name: 'Bicep Curl / Tricep Superset', sets: 3, reps: '12-15', rest: 60,  cat: 'isolation', cue: 'Controlled tempo. Full stretch, full contraction.' },
-      { name: 'Hanging Knee Raise',         sets: 3, reps: '12-15',   rest: 45,  cat: 'isolation', cue: 'Posterior pelvic tilt at top. Exhale hard on the way up.' },
+      { name: 'Dumbbell Overhead Press',    sets: 3, reps: '8-10',    targetReps: 10, rest: 120, cat: 'compound',  cue: 'Brace your core tightly. Press overhead smoothly without arching your lower back.' },
+      { name: 'Wide-Grip Seated Cable Row', sets: 3, reps: '10-12',   targetReps: 12, rest: 90,  cat: 'compound',  cue: 'Flare elbows 45 degrees. Squeeze your upper back and shoulder blades together.' },
+      { name: 'Cable Lateral Raise',        sets: 4, reps: '12-15',   targetReps: 15, rest: 60,  cat: 'isolation', cue: 'Maintain constant cable tension across the full arc of the movement.' },
+      { name: 'Incline Rear Delt Fly',      sets: 3, reps: '15-20',   targetReps: 20, rest: 60,  cat: 'isolation', cue: 'Rest chest on 30-degree incline. Keep upper traps relaxed to isolate rear deltoids.' },
+      { name: 'Bicep Curl / Tricep Superset',sets: 3, reps: '12-15',  targetReps: 15, rest: 60,  cat: 'isolation', cue: 'Controlled tempo on both movements. Focus on a clean squeeze at contraction.' },
+      { name: 'Hanging Knee Raise',         sets: 3, reps: '12-15',   targetReps: 15, rest: 45,  cat: 'isolation', cue: 'Initiate with a slight posterior pelvic tilt. Exhale fully as you raise your knees.' },
     ]
   }
 ];
 
 /* ============================================================
-   2. MENSTRUAL CYCLE ENGINE
+   2. ADAPTIVE MENSTRUAL CYCLE ENGINE
    ============================================================ */
 const PHASES = {
   menstrual: {
     name: 'Menstrual Phase',
-    emoji: '🔴',
-    color: '#e74c3c',
-    intensityMod: 0.75,
+    color: '#c9a0a0',
+    intensityMod: 0.80,
     volumeMod: 0.80,
     restMod: 1.25,
-    tip: 'Energy may be lower. Focus on form over intensity. Listen to your body — lighter weights are completely fine.',
-    short: 'Ease In'
+    short: 'Restorative Pace',
+    badgeClass: 'phase-badge-menstrual',
+    tip: 'Hormones are at baseline. Prioritize form and quality movement over heavy loads. Lighter weights and gentle movement are completely natural right now.'
   },
   follicular: {
     name: 'Follicular Phase',
-    emoji: '🌱',
-    color: '#2ecc71',
+    color: '#a3b18a',
     intensityMod: 1.0,
     volumeMod: 1.0,
     restMod: 1.0,
-    tip: 'Your prime training window! Estrogen is rising — push progressive overload, chase PRs, and handle more volume.',
-    short: 'Peak Power'
+    short: 'Peak Energy Window',
+    badgeClass: 'phase-badge-follicular',
+    tip: 'Rising estrogen enhances strength, recovery, and pain tolerance. This is your prime window for progressive overload and chasing strength gains.'
   },
   ovulatory: {
     name: 'Ovulatory Phase',
-    emoji: '☀️',
-    color: '#f39c12',
+    color: '#d4b896',
     intensityMod: 1.05,
     volumeMod: 0.85,
     restMod: 1.0,
-    tip: 'Peak strength potential! Testosterone is highest. Great for heavy singles or testing PRs. Warm up thoroughly.',
-    short: 'Max Strength'
+    short: 'Max Power & Strength',
+    badgeClass: 'phase-badge-ovulatory',
+    tip: 'Peak estrogen and a natural surge in testosterone support maximum neuromuscular drive. Take time with your warm-up and test your top lifts.'
   },
   luteal: {
     name: 'Luteal Phase',
-    emoji: '🌙',
-    color: '#9b59b6',
-    intensityMod: 0.80,
-    volumeMod: 0.75,
-    restMod: 1.30,
-    tip: 'Progesterone is high. You may feel warmer and more fatigued. Focus on steady moderate volume. Extra rest is okay.',
-    short: 'Steady & Recover'
+    color: '#a8a0b8',
+    intensityMod: 0.85,
+    volumeMod: 0.85,
+    restMod: 1.25,
+    short: 'Steady Hypertrophy',
+    badgeClass: 'phase-badge-luteal',
+    tip: 'Progesterone is elevated, slightly raising body temperature and metabolic rate. Maintain steady volume, stay well-hydrated, and allow for extra rest between sets.'
   }
 };
 
+/**
+ * Calculates rolling average cycle length from logged period dates.
+ */
+function calculateAverageCycleLength(periods, defaultLength = 28) {
+  if (!periods || periods.length < 2) return defaultLength;
+  const sorted = [...periods].sort((a, b) => new Date(b) - new Date(a));
+  let totalDays = 0;
+  let intervals = 0;
+
+  for (let i = 0; i < sorted.length - 1; i++) {
+    const current = new Date(sorted[i]);
+    const previous = new Date(sorted[i + 1]);
+    const diffDays = Math.round((current - previous) / (1000 * 60 * 60 * 24));
+    if (diffDays >= 18 && diffDays <= 50) { // filter out unrealistic interval entries
+      totalDays += diffDays;
+      intervals++;
+    }
+  }
+
+  return intervals > 0 ? Math.round(totalDays / intervals) : defaultLength;
+}
+
+/**
+ * Calculates current cycle phase with full resilience for early / late periods.
+ */
 function getCyclePhase(cycleData) {
-  if (!cycleData || !cycleData.lastPeriod) return null;
+  if (!cycleData) return null;
+  const periods = cycleData.periods || (cycleData.lastPeriod ? [cycleData.lastPeriod] : []);
+  if (periods.length === 0) return null;
+
+  const sortedPeriods = [...periods].sort((a, b) => new Date(b) - new Date(a));
+  const latestPeriodDate = new Date(sortedPeriods[0] + 'T00:00:00');
+  
   const today = new Date();
-  today.setHours(0,0,0,0);
-  const lastPeriod = new Date(cycleData.lastPeriod);
-  lastPeriod.setHours(0,0,0,0);
-  const len = cycleData.cycleLength || 28;
-  const daysSince = Math.floor((today - lastPeriod) / 86400000);
-  const dayInCycle = ((daysSince % len) + len) % len + 1;
-  const scale = len / 28;
-  const menstrualEnd  = Math.round(5  * scale);
+  today.setHours(0, 0, 0, 0);
+
+  const daysSince = Math.floor((today - latestPeriodDate) / (1000 * 60 * 60 * 24)) + 1;
+  const cycleLen = cycleData.cycleLength || 28;
+
+  const scale = cycleLen / 28;
+  const menstrualEnd  = Math.max(3, Math.round(5  * scale));
   const follicularEnd = Math.round(13 * scale);
   const ovulatoryEnd  = Math.round(16 * scale);
 
-  let phaseKey, dayInPhase;
-  if (dayInCycle <= menstrualEnd) {
+  let phaseKey;
+  let isOverdue = false;
+  let displayDay = daysSince;
+
+  if (daysSince <= menstrualEnd) {
     phaseKey = 'menstrual';
-    dayInPhase = dayInCycle;
-  } else if (dayInCycle <= follicularEnd) {
+  } else if (daysSince <= follicularEnd) {
     phaseKey = 'follicular';
-    dayInPhase = dayInCycle - menstrualEnd;
-  } else if (dayInCycle <= ovulatoryEnd) {
+  } else if (daysSince <= ovulatoryEnd) {
     phaseKey = 'ovulatory';
-    dayInPhase = dayInCycle - follicularEnd;
-  } else {
+  } else if (daysSince <= cycleLen) {
     phaseKey = 'luteal';
-    dayInPhase = dayInCycle - ovulatoryEnd;
+  } else {
+    // Period has not started yet but is past estimated cycle length
+    phaseKey = 'luteal';
+    isOverdue = true;
   }
 
   const phase = PHASES[phaseKey];
-  const phaseDays = phaseKey === 'menstrual' ? menstrualEnd :
-                    phaseKey === 'follicular' ? follicularEnd - menstrualEnd :
-                    phaseKey === 'ovulatory'  ? ovulatoryEnd - follicularEnd :
-                    len - ovulatoryEnd;
+  const progressPct = isOverdue ? 100 : Math.min(100, Math.max(0, (daysSince / cycleLen) * 100));
 
   return {
     key: phaseKey,
     ...phase,
-    dayInPhase,
-    dayInCycle,
-    totalCycleDays: len,
-    phaseTotalDays: phaseDays,
-    progressPct: (dayInCycle / len) * 100
+    dayInCycle: displayDay,
+    totalCycleDays: cycleLen,
+    isOverdue,
+    daysOverdue: isOverdue ? daysSince - cycleLen : 0,
+    progressPct,
+    latestPeriod: sortedPeriods[0],
+    periodCount: sortedPeriods.length
   };
 }
 
 /* ============================================================
-   3. STORAGE
+   3. PERSISTENCE LAYER (LocalStorage)
    ============================================================ */
 const KEYS = {
-  cycle:    'ff_cycle',
-  logs:     'ff_logs',
-  body:     'ff_body',
-  streak:   'ff_streak',
-  settings: 'ff_settings'
+  cycle:    'fitflow_cycle',
+  logs:     'fitflow_logs',
+  body:     'fitflow_body',
+  streak:   'fitflow_streak',
+  settings: 'fitflow_settings'
 };
 
 const Store = {
-  _get(k)    { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
-  _set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
+  _get(k) {
+    try {
+      const data = localStorage.getItem(k);
+      return data ? JSON.parse(data) : null;
+    } catch {
+      return null;
+    }
+  },
+  _set(k, v) {
+    try {
+      localStorage.setItem(k, JSON.stringify(v));
+    } catch(e) {
+      console.warn('Storage error', e);
+    }
+  },
 
-  getCycle()         { return this._get(KEYS.cycle); },
-  saveCycle(d)       { this._set(KEYS.cycle, d); },
+  getCycle() {
+    const d = this._get(KEYS.cycle);
+    if (!d) return null;
+    // Migration helper if old format was single string
+    if (d.lastPeriod && !d.periods) {
+      d.periods = [d.lastPeriod];
+      this.saveCycle(d);
+    }
+    return d;
+  },
+  saveCycle(data) {
+    this._set(KEYS.cycle, data);
+  },
+  logNewPeriod(dateString) {
+    const cycle = this.getCycle() || { periods: [], cycleLength: 28 };
+    if (!cycle.periods) cycle.periods = [];
+    if (!cycle.periods.includes(dateString)) {
+      cycle.periods.push(dateString);
+      cycle.periods.sort((a, b) => new Date(b) - new Date(a));
+      // Recompute average cycle length if we have >= 2 periods
+      if (cycle.periods.length >= 2) {
+        cycle.cycleLength = calculateAverageCycleLength(cycle.periods, cycle.cycleLength || 28);
+      }
+      this.saveCycle(cycle);
+    }
+    return cycle;
+  },
 
   getLogs()          { return this._get(KEYS.logs) || {}; },
   getLog(date)       { return this.getLogs()[date] || null; },
-  saveLog(date, log) { const all = this.getLogs(); all[date] = log; this._set(KEYS.logs, all); },
+  saveLog(date, log) {
+    const all = this.getLogs();
+    all[date] = log;
+    this._set(KEYS.logs, all);
+  },
 
   getBody()          { return this._get(KEYS.body) || []; },
-  saveBodyEntry(e)   { const all = this.getBody(); all.push(e); this._set(KEYS.body, all); },
+  saveBodyEntry(e)   {
+    const all = this.getBody();
+    all.push(e);
+    this._set(KEYS.body, all);
+  },
 
   getStreak()        { return this._get(KEYS.streak) || { current: 0, best: 0, lastDate: null }; },
   saveStreak(s)      { this._set(KEYS.streak, s); },
 
-  getSettings()      { return this._get(KEYS.settings) || { setupDone: false }; },
+  getSettings()      { return this._get(KEYS.settings) || { setupDone: false, userName: 'Mili' }; },
   saveSettings(s)    { this._set(KEYS.settings, s); },
 
   getAllData() {
@@ -216,7 +295,7 @@ function todayStr() { return dateStr(); }
 
 function getWeekDates() {
   const now = new Date();
-  const dow = now.getDay(); // 0=Sun
+  const dow = now.getDay(); // 0 = Sun
   const mon = new Date(now);
   mon.setDate(now.getDate() - ((dow + 6) % 7));
   const dates = [];
@@ -230,6 +309,7 @@ function getWeekDates() {
 
 function showToast(msg) {
   const t = $('#toast');
+  if (!t) return;
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(t._tid);
@@ -239,15 +319,15 @@ function showToast(msg) {
 function formatRestTime(sec) {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
-  return m > 0 ? `${m}:${String(s).padStart(2,'0')}` : `${s}s`;
+  return m > 0 ? `${m}:${String(s).padStart(2, '0')}` : `${s}s`;
 }
 
 function getGreeting() {
   const h = new Date().getHours();
-  if (h < 12) return 'Good Morning ☀️';
-  if (h < 17) return 'Good Afternoon 💪';
-  if (h < 21) return 'Good Evening 🌅';
-  return 'Night Owl Mode 🌙';
+  if (h >= 5 && h < 12) return 'Good morning, Mili';
+  if (h >= 12 && h < 17) return 'Good afternoon, Mili';
+  if (h >= 17 && h < 22) return 'Good evening, Mili';
+  return 'Rest well, Mili';
 }
 
 function formatDate(d) {
@@ -257,8 +337,35 @@ function formatDate(d) {
 }
 
 /* ============================================================
-   5. REST TIMER
+   5. REST TIMER (With Audio Cue & Vibration)
    ============================================================ */
+let audioCtx = null;
+function playGentleChime() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    if (!audioCtx) audioCtx = new AudioContext();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+    osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.2); // E5
+
+    gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.6);
+  } catch (e) {
+    // Audio context may be restricted before user gesture
+  }
+}
+
 const Timer = {
   _interval: null,
   _remaining: 0,
@@ -274,15 +381,18 @@ const Timer = {
 
     const circumference = 2 * Math.PI * 90; // r=90
     const progress = $('#timer-progress');
-    progress.style.strokeDasharray = circumference;
-    progress.style.strokeDashoffset = '0';
+    if (progress) {
+      progress.style.strokeDasharray = circumference;
+      progress.style.strokeDashoffset = '0';
+    }
 
     this._interval = setInterval(() => {
       this._remaining--;
       this._updateDisplay();
-      // Update ring
-      const pct = this._remaining / this._total;
-      progress.style.strokeDashoffset = circumference * (1 - pct);
+      if (progress) {
+        const pct = Math.max(0, this._remaining / this._total);
+        progress.style.strokeDashoffset = circumference * (1 - pct);
+      }
 
       if (this._remaining <= 0) {
         this.stop();
@@ -302,20 +412,22 @@ const Timer = {
   stop() {
     clearInterval(this._interval);
     this._interval = null;
-    $('#timer-overlay').classList.add('hidden');
+    const overlay = $('#timer-overlay');
+    if (overlay) overlay.classList.add('hidden');
     this._releaseWakeLock();
   },
 
   _updateDisplay() {
-    const m = Math.floor(this._remaining / 60);
-    const s = this._remaining % 60;
-    $('#timer-time').textContent = `${m}:${String(s).padStart(2,'0')}`;
+    const m = Math.floor(Math.max(0, this._remaining) / 60);
+    const s = Math.max(0, this._remaining) % 60;
+    const display = $('#timer-time');
+    if (display) display.textContent = `${m}:${String(s).padStart(2, '0')}`;
   },
 
   _onComplete() {
-    // Vibrate
-    if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 200]);
-    showToast('⏱️ Rest complete — let\'s go!');
+    if (navigator.vibrate) navigator.vibrate([100, 80, 150]);
+    playGentleChime();
+    showToast('Rest complete. Ready for next set.');
     this.stop();
   },
 
@@ -336,13 +448,13 @@ const Timer = {
 };
 
 /* ============================================================
-   6. STREAK MANAGER
+   6. STREAK & CONTINUITY TRACKING
    ============================================================ */
 const StreakMgr = {
   update() {
     const streak = Store.getStreak();
     const today = todayStr();
-    if (streak.lastDate === today) return streak; // already counted today
+    if (streak.lastDate === today) return streak;
 
     const yesterday = new Date();
     yesterday.setDate(yesterday.getDate() - 1);
@@ -350,8 +462,6 @@ const StreakMgr = {
 
     if (streak.lastDate === yesterdayStr || streak.lastDate === today) {
       streak.current += 1;
-    } else if (!streak.lastDate) {
-      streak.current = 1;
     } else {
       streak.current = 1;
     }
@@ -368,14 +478,23 @@ const StreakMgr = {
     yesterday.setDate(yesterday.getDate() - 1);
     const yStr = dateStr(yesterday);
     if (streak.lastDate !== today && streak.lastDate !== yStr) {
-      return 0; // streak broken
+      return 0;
     }
     return streak.current;
+  },
+
+  getDaysSinceLastWorkout() {
+    const logs = Store.getLogs();
+    const sortedDates = Object.keys(logs).sort((a, b) => b.localeCompare(a));
+    if (sortedDates.length === 0) return null;
+    const last = new Date(sortedDates[0] + 'T00:00:00');
+    const now = new Date(todayStr() + 'T00:00:00');
+    return Math.floor((now - last) / (1000 * 60 * 60 * 24));
   }
 };
 
 /* ============================================================
-   7. PROGRESSIVE OVERLOAD ENGINE
+   7. PROGRESSIVE OVERLOAD ENGINE (Double Progression)
    ============================================================ */
 function getExerciseHistory(exerciseName) {
   const logs = Store.getLogs();
@@ -384,10 +503,11 @@ function getExerciseHistory(exerciseName) {
     if (!log.exercises) continue;
     const ex = log.exercises.find(e => e.name === exerciseName);
     if (ex && ex.sets) {
-      const maxWeight = Math.max(...ex.sets.filter(s => s.completed && s.weight > 0).map(s => s.weight), 0);
-      const allRepsHit = ex.sets.every(s => s.completed);
+      const completedSets = ex.sets.filter(s => s.completed && s.weight > 0);
+      const maxWeight = completedSets.length > 0 ? Math.max(...completedSets.map(s => s.weight)) : 0;
+      const allSetsCompleted = ex.sets.every(s => s.completed);
       if (maxWeight > 0) {
-        history.push({ date, maxWeight, allRepsHit });
+        history.push({ date, maxWeight, allSetsCompleted, sets: ex.sets });
       }
     }
   }
@@ -399,8 +519,11 @@ function getOverloadSuggestion(exerciseName) {
   const history = getExerciseHistory(exerciseName);
   if (history.length < 2) return null;
   const last2 = history.slice(-2);
-  if (last2.every(h => h.allRepsHit) && last2[0].maxWeight === last2[1].maxWeight) {
-    return { current: last2[1].maxWeight, suggested: last2[1].maxWeight + 2.5 };
+  // If completed all sets for 2 consecutive sessions at the same weight
+  if (last2.every(h => h.allSetsCompleted) && last2[0].maxWeight === last2[1].maxWeight) {
+    const current = last2[1].maxWeight;
+    const step = current < 15 ? 1.0 : 2.5; // Micro-loading for lighter movements
+    return { current, suggested: current + step };
   }
   return null;
 }
@@ -427,7 +550,6 @@ function showView(viewName) {
     b.classList.toggle('active', b.dataset.tab === viewName);
   });
 
-  // Render view
   switch(viewName) {
     case 'today':    renderDashboard(); break;
     case 'workout':  renderWorkout(currentWorkoutDay); break;
@@ -440,25 +562,61 @@ function showView(viewName) {
    9. DASHBOARD RENDERER
    ============================================================ */
 function renderDashboard() {
-  // Greeting
   $('#greeting-text').textContent = getGreeting();
   $('#date-text').textContent = formatDate();
 
-  // Phase
+  // Welcome back message if returning after > 3 days
+  const daysAway = StreakMgr.getDaysSinceLastWorkout();
+  const wbCard = $('#welcome-back');
+  const wbText = $('#welcome-back-text');
+  if (daysAway && daysAway >= 3) {
+    wbCard.style.display = 'block';
+    wbText.textContent = `Welcome back, Mili. You took a gentle ${daysAway}-day rest. Pick up right where you left off — no rush, just steady momentum.`;
+  } else {
+    wbCard.style.display = 'none';
+  }
+
+  // Phase Card
   const cycle = Store.getCycle();
   const phase = getCyclePhase(cycle);
+  const estimatedBox = $('#phase-estimated');
+
   if (phase) {
-    $('#phase-emoji').textContent = phase.emoji;
+    const dot = $('#phase-dot');
+    dot.style.background = phase.color;
     $('#phase-name').textContent = phase.name;
-    $('#phase-day').textContent = `Day ${phase.dayInCycle} of ${phase.totalCycleDays}`;
+
+    if (phase.isOverdue) {
+      $('#phase-day').textContent = `Day ${phase.dayInCycle} (Late Luteal)`;
+      if (estimatedBox) {
+        estimatedBox.style.display = 'block';
+        estimatedBox.textContent = `Your cycle is on Day ${phase.dayInCycle}. When your period arrives, tap below to recalibrate smoothly.`;
+      }
+    } else {
+      $('#phase-day').textContent = `Day ${phase.dayInCycle} of ${phase.totalCycleDays}`;
+      if (estimatedBox) estimatedBox.style.display = 'none';
+    }
+
     $('#phase-tip').textContent = phase.tip;
-    $('#phase-intensity').textContent = phase.short;
-    $('#phase-intensity').style.background = `${phase.color}22`;
-    $('#phase-intensity').style.color = phase.color;
-    // Progress bar
+    
+    const badge = $('#phase-intensity');
+    badge.textContent = phase.short;
+    badge.style.background = `${phase.color}1c`;
+    badge.style.color = phase.color;
+
     $('#phase-progress').style.width = `${phase.progressPct}%`;
     $('#phase-marker').style.left = `${phase.progressPct}%`;
     $('#phase-card').style.display = '';
+
+    // Period action banner on dashboard
+    const pActionText = $('#period-action-text');
+    if (phase.isOverdue) {
+      pActionText.textContent = 'Has your new cycle begun today?';
+    } else if (phase.dayInCycle <= 5) {
+      pActionText.textContent = `Period started ${phase.latestPeriod}. Tap to log a new cycle.`;
+    } else {
+      pActionText.textContent = `Current cycle started ${phase.latestPeriod}.`;
+    }
   } else {
     $('#phase-card').style.display = 'none';
   }
@@ -474,21 +632,20 @@ function renderDashboard() {
   $('#total-workouts').textContent = totalWorkouts;
   $('#this-week').textContent = thisWeek;
 
-  // Determine next workout day
-  const lastLog = Object.entries(logs).sort((a,b) => b[0].localeCompare(a[0]))[0];
+  // Next Workout determination (seamless sequential flow)
+  const sortedLogs = Object.entries(logs).sort((a, b) => b[0].localeCompare(a[0]));
   let nextDay = 0;
-  if (lastLog && lastLog[1].day !== undefined) {
-    nextDay = (lastLog[1].day + 1) % 4;
+  if (sortedLogs.length > 0 && sortedLogs[0][1].day !== undefined) {
+    nextDay = (sortedLogs[0][1].day + 1) % 4;
   }
   currentWorkoutDay = nextDay;
 
   const workout = WORKOUTS[nextDay];
   $('#nw-name').textContent = workout.name;
-  $('#nw-muscles').textContent = workout.muscles;
+  $('#nw-muscles').textContent = workout.focus;
   $('#nw-day-badge').textContent = `Day ${nextDay + 1}`;
 
-  // Week dots
-  const dows = [1,2,3,4,5,6,0]; // Mon-Sun
+  // Week Dots
   const todayDow = new Date().getDay();
   $$('.day-dot').forEach((dot, i) => {
     const dow = parseInt(dot.dataset.dow);
@@ -511,16 +668,16 @@ function renderWorkout(dayIndex) {
     b.classList.toggle('active', parseInt(b.dataset.day) === dayIndex);
   });
 
-  // Title & phase
-  $('#workout-title').textContent = `${workout.emoji} ${workout.name}`;
+  // Title & phase info
+  $('#workout-title').textContent = workout.name;
   if (phase) {
     const restMult = phase.restMod;
-    $('#workout-phase-info').textContent = `${phase.emoji} ${phase.name} · Rest ×${restMult.toFixed(1)}`;
+    $('#workout-phase-info').textContent = `${phase.name} · Rest pace ×${restMult.toFixed(1)}`;
   } else {
-    $('#workout-phase-info').textContent = '';
+    $('#workout-phase-info').textContent = workout.focus;
   }
 
-  // Check if today's workout already started
+  // Check if today's workout has saved progress
   const todayLog = Store.getLog(todayStr());
   if (todayLog && todayLog.day === dayIndex) {
     activeWorkoutData = todayLog;
@@ -528,7 +685,7 @@ function renderWorkout(dayIndex) {
     activeWorkoutData = null;
   }
 
-  // Render exercises
+  // Render exercise cards
   const list = $('#exercise-list');
   list.innerHTML = '';
 
@@ -543,11 +700,10 @@ function renderWorkout(dayIndex) {
 
     let setsHtml = `<div class="sets-container">
       <div class="sets-header">
-        <span>SET</span><span>KG</span><span>REPS</span><span></span>
+        <span>Set</span><span>Weight (kg)</span><span>Reps</span><span>Done</span>
       </div>`;
 
     for (let si = 0; si < ex.sets; si++) {
-      // Restore logged data if exists
       const savedSet = activeWorkoutData?.exercises?.[ei]?.sets?.[si];
       const isCompleted = savedSet?.completed || false;
       const savedWeight = savedSet?.weight ? savedSet.weight : '';
@@ -557,19 +713,19 @@ function renderWorkout(dayIndex) {
       <div class="set-row${isCompleted ? ' completed' : ''}" data-set="${si}">
         <span class="set-num">${si + 1}</span>
         <input type="number" class="set-input set-weight" inputmode="decimal" 
-               placeholder="${lastW || '—'}" value="${savedWeight}"
+               placeholder="${lastW ? lastW + ' kg' : '—'}" value="${savedWeight}"
                data-ei="${ei}" data-si="${si}" step="0.5">
         <input type="number" class="set-input set-reps" inputmode="numeric" 
                placeholder="${ex.reps}" value="${savedReps}"
                data-ei="${ei}" data-si="${si}">
-        <button class="set-check-btn" data-ei="${ei}" data-si="${si}">✓</button>
+        <button class="set-check-btn" data-ei="${ei}" data-si="${si}" aria-label="Mark set complete">✓</button>
       </div>`;
     }
     setsHtml += '</div>';
 
     let overloadHtml = '';
     if (overload) {
-      overloadHtml = `<div class="overload-badge">🎯 Try ${overload.suggested} kg (+2.5)</div>`;
+      overloadHtml = `<div class="overload-badge">Progressive overload: try ${overload.suggested} kg</div>`;
     }
 
     card.innerHTML = `
@@ -577,24 +733,25 @@ function renderWorkout(dayIndex) {
         <span class="exercise-num">${ei + 1}</span>
         <div class="exercise-info">
           <h3 class="exercise-name">${ex.name}</h3>
-          <span class="exercise-meta">${ex.sets} × ${ex.reps} · ${formatRestTime(restSeconds)} rest</span>
+          <span class="exercise-meta">${ex.sets} sets · ${ex.reps} reps · ${formatRestTime(restSeconds)} rest</span>
         </div>
       </div>
-      <p class="exercise-cue">💡 ${ex.cue}</p>
+      <p class="exercise-cue">${ex.cue}</p>
       ${overloadHtml}
       ${setsHtml}
     `;
 
     list.appendChild(card);
+    updateCardDoneState(card);
   });
 
-  // Update finish button visibility
   updateFinishButton();
 }
 
 function updateFinishButton() {
   const hasAnyCompleted = !!$('.set-row.completed');
-  $('#finish-workout-btn').style.display = hasAnyCompleted ? '' : 'none';
+  const btn = $('#finish-workout-btn');
+  if (btn) btn.style.display = hasAnyCompleted ? '' : 'none';
 }
 
 function updateCardDoneState(card) {
@@ -607,23 +764,14 @@ function updateCardDoneState(card) {
 function handleSetCheck(ei, si) {
   const workout = WORKOUTS[currentWorkoutDay];
   const exercise = workout.exercises[ei];
-  const row = $(`.set-row[data-set="${si}"][data-set="${si}"]`);
-
-  // Find the correct row
   const card = $$('.exercise-card')[ei];
   if (!card) return;
   const setRow = card.querySelectorAll('.set-row')[si];
   if (!setRow) return;
 
-  const weightInput = setRow.querySelector('.set-weight');
-  const repsInput = setRow.querySelector('.set-reps');
-  const weight = parseFloat(weightInput.value) || 0;
-  const reps = parseInt(repsInput.value) || 0;
-
   const isAlreadyCompleted = setRow.classList.contains('completed');
 
   if (isAlreadyCompleted) {
-    // Toggle off
     setRow.classList.remove('completed');
     updateCardDoneState(card);
     saveWorkoutState();
@@ -631,15 +779,13 @@ function handleSetCheck(ei, si) {
     return;
   }
 
-  // Mark completed
+  // Mark complete
   setRow.classList.add('completed');
   updateCardDoneState(card);
-
-  // Save state
   saveWorkoutState();
   updateFinishButton();
 
-  // Start rest timer (unless it's the last set of last exercise)
+  // Trigger rest timer unless it's the very last set of the workout
   const isLastSet = si === exercise.sets - 1;
   const isLastExercise = ei === workout.exercises.length - 1;
   const cycle = Store.getCycle();
@@ -650,8 +796,7 @@ function handleSetCheck(ei, si) {
     Timer.start(restSeconds);
   }
 
-  // Vibrate feedback
-  if (navigator.vibrate) navigator.vibrate(50);
+  if (navigator.vibrate) navigator.vibrate(40);
 }
 
 function saveWorkoutState() {
@@ -662,7 +807,7 @@ function saveWorkoutState() {
     const card = $$('.exercise-card')[ei];
     if (!card) return;
     const sets = [];
-    card.querySelectorAll('.set-row').forEach((row, si) => {
+    card.querySelectorAll('.set-row').forEach((row) => {
       sets.push({
         weight: parseFloat(row.querySelector('.set-weight').value) || 0,
         reps: parseInt(row.querySelector('.set-reps').value) || 0,
@@ -686,27 +831,15 @@ function saveWorkoutState() {
 function completeWorkout() {
   saveWorkoutState();
 
-  // Mark completion time
   const log = Store.getLog(todayStr());
   if (log) {
     log.completedAt = new Date().toISOString();
     Store.saveLog(todayStr(), log);
   }
 
-  // Update streak
   StreakMgr.update();
-
-  // Show celebration
-  const burst = document.createElement('div');
-  burst.className = 'completion-burst';
-  burst.textContent = '🎉';
-  document.body.appendChild(burst);
-  setTimeout(() => burst.remove(), 1000);
-
-  showToast('🏆 Workout complete! Great work!');
-
-  // Navigate to dashboard
-  setTimeout(() => showView('today'), 800);
+  showToast('Workout recorded with care.');
+  setTimeout(() => showView('today'), 600);
 }
 
 /* ============================================================
@@ -722,6 +855,7 @@ function renderProgressTab(tab) {
   currentPTab = tab;
   $$('.ptab-btn').forEach(b => b.classList.toggle('active', b.dataset.ptab === tab));
   const container = $('#progress-content');
+  if (!container) return;
 
   switch(tab) {
     case 'exercises': renderExerciseProgress(container); break;
@@ -752,22 +886,20 @@ function renderExerciseProgress(container) {
         <h4 class="ep-name">${name}</h4>
         <span class="ep-latest">${latest} kg</span>
       </div>
-      <canvas class="ep-sparkline" data-exercise="${name}" width="300" height="50"></canvas>
-      ${history.length > 1 ? `<span style="font-size:11px;color:var(--text3);">${changeStr} kg over ${history.length} sessions</span>` : ''}
-      ${overload ? `<div class="overload-badge">🎯 Ready to increase to ${overload.suggested} kg</div>` : ''}
+      <canvas class="ep-sparkline" data-exercise="${name}" width="300" height="44"></canvas>
+      ${history.length > 1 ? `<span style="font-size:11px;color:var(--text3);">${changeStr} kg change over ${history.length} sessions</span>` : ''}
+      ${overload ? `<div class="overload-badge" style="margin-top:6px">Ready to increase to ${overload.suggested} kg</div>` : ''}
     </div>`;
   });
 
   if (!hasData) {
     html = `<div class="empty-state">
-      <div class="empty-state-emoji">📊</div>
-      <p>No exercise data yet.<br>Complete a workout to start tracking!</p>
+      <p>No workout records yet.<br>Complete your first session to begin tracking progress.</p>
     </div>`;
   }
 
   container.innerHTML = html;
 
-  // Draw sparklines
   if (hasData) {
     container.querySelectorAll('.ep-sparkline').forEach(canvas => {
       const name = canvas.dataset.exercise;
@@ -778,7 +910,7 @@ function renderExerciseProgress(container) {
 }
 
 function drawSparkline(canvas, values) {
-  if (values.length < 2) return;
+  if (!canvas || values.length < 2) return;
   const ctx = canvas.getContext('2d');
   const dpr = window.devicePixelRatio || 1;
   const w = canvas.clientWidth;
@@ -790,7 +922,7 @@ function drawSparkline(canvas, values) {
   const min = Math.min(...values) * 0.95;
   const max = Math.max(...values) * 1.05;
   const range = max - min || 1;
-  const pad = 4;
+  const pad = 6;
 
   ctx.beginPath();
   values.forEach((v, i) => {
@@ -801,30 +933,30 @@ function drawSparkline(canvas, values) {
   });
 
   const gradient = ctx.createLinearGradient(0, 0, w, 0);
-  gradient.addColorStop(0, '#ff6b6b');
-  gradient.addColorStop(1, '#ee5a24');
+  gradient.addColorStop(0, '#a3b18a');
+  gradient.addColorStop(1, '#c9a0a0');
   ctx.strokeStyle = gradient;
-  ctx.lineWidth = 2.5;
+  ctx.lineWidth = 2;
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
   ctx.stroke();
 
-  // Fill under the line
+  // Fill gradient underneath
   const lastX = pad + ((values.length - 1) / (values.length - 1)) * (w - pad * 2);
   const lastY = h - pad - ((values[values.length - 1] - min) / range) * (h - pad * 2);
   ctx.lineTo(lastX, h);
   ctx.lineTo(pad, h);
   ctx.closePath();
   const fillGrad = ctx.createLinearGradient(0, 0, 0, h);
-  fillGrad.addColorStop(0, 'rgba(255,107,107,0.15)');
-  fillGrad.addColorStop(1, 'rgba(255,107,107,0)');
+  fillGrad.addColorStop(0, 'rgba(163,177,138,0.12)');
+  fillGrad.addColorStop(1, 'rgba(163,177,138,0)');
   ctx.fillStyle = fillGrad;
   ctx.fill();
 
-  // Draw last point dot
+  // Endpoint dot
   ctx.beginPath();
-  ctx.arc(lastX, lastY, 3.5, 0, Math.PI * 2);
-  ctx.fillStyle = '#ff6b6b';
+  ctx.arc(lastX, lastY, 3, 0, Math.PI * 2);
+  ctx.fillStyle = '#c9a0a0';
   ctx.fill();
 }
 
@@ -832,38 +964,37 @@ function renderBodyProgress(container) {
   const metrics = Store.getBody();
 
   let html = `<div class="ep-card">
-    <h4 class="ep-name" style="margin-bottom:12px">Log Body Weight</h4>
+    <h4 class="ep-name" style="margin-bottom:12px">Log Body Metric</h4>
     <div class="body-input-row">
       <input type="number" id="body-weight-input" placeholder="Weight (kg)" inputmode="decimal" step="0.1">
-      <button id="log-body-btn">Log</button>
+      <button id="log-body-btn">Save</button>
     </div>`;
 
   if (metrics.length > 0) {
-    html += `<canvas id="body-chart" class="body-chart" width="300" height="160"></canvas>`;
+    html += `<canvas id="body-chart" class="body-chart" width="300" height="150"></canvas>`;
     const latest = metrics[metrics.length - 1];
     const first = metrics[0];
     const change = latest.weight - first.weight;
-    html += `<span style="font-size:12px;color:var(--text2)">Latest: ${latest.weight} kg · Change: ${change > 0 ? '+' : ''}${change.toFixed(1)} kg over ${metrics.length} entries</span>`;
+    html += `<span style="font-size:12px;color:var(--text2)">Latest: ${latest.weight} kg · Total change: ${change > 0 ? '+' : ''}${change.toFixed(1)} kg over ${metrics.length} entries</span>`;
   }
   html += `</div>`;
 
   container.innerHTML = html;
 
-  // Draw body chart
   if (metrics.length >= 2) {
     const canvas = $('#body-chart');
     if (canvas) drawSparkline(canvas, metrics.map(m => m.weight));
   }
 
-  // Bind log button
   const logBtn = $('#log-body-btn');
   if (logBtn) {
     logBtn.onclick = () => {
-      const w = parseFloat($('#body-weight-input').value);
-      if (!w || w < 20 || w > 300) { showToast('Enter a valid weight'); return; }
+      const input = $('#body-weight-input');
+      const w = parseFloat(input.value);
+      if (!w || w < 20 || w > 300) { showToast('Please enter a valid weight'); return; }
       Store.saveBodyEntry({ date: todayStr(), weight: w });
-      $('#body-weight-input').value = '';
-      showToast(`📏 Logged ${w} kg`);
+      input.value = '';
+      showToast(`Logged ${w} kg`);
       renderBodyProgress(container);
     };
   }
@@ -877,8 +1008,7 @@ function renderHistory(container) {
 
   if (sorted.length === 0) {
     container.innerHTML = `<div class="empty-state">
-      <div class="empty-state-emoji">📝</div>
-      <p>No workouts logged yet.<br>Start your first workout!</p>
+      <p>No completed workouts logged yet.<br>Your workout history will appear here.</p>
     </div>`;
     return;
   }
@@ -899,7 +1029,7 @@ function renderHistory(container) {
       </div>
       <div class="history-info">
         <h4 class="history-name">${log.dayName || 'Workout'}</h4>
-        <span class="history-detail">${totalSets} sets · ${Math.round(totalVolume)} kg volume</span>
+        <span class="history-detail">${totalSets} sets completed · ${Math.round(totalVolume)} kg total volume</span>
       </div>
       <span class="history-check">✓</span>
     </div>`;
@@ -914,8 +1044,31 @@ function renderHistory(container) {
 function renderSettings() {
   const cycle = Store.getCycle();
   if (cycle) {
-    $('#s-cycle-date').value = cycle.lastPeriod || '';
     $('#s-cycle-length').value = cycle.cycleLength || 28;
+    
+    // Render period history list
+    const historyContainer = $('#period-history');
+    if (historyContainer && cycle.periods) {
+      const sorted = [...cycle.periods].sort((a, b) => new Date(b) - new Date(a));
+      let historyHtml = '<div style="margin-top:14px"><span style="font-size:12px;font-weight:600;color:var(--text2)">Period History:</span>';
+      
+      sorted.slice(0, 5).forEach((pDate, idx) => {
+        let gapText = '';
+        if (idx < sorted.length - 1) {
+          const prev = new Date(sorted[idx + 1]);
+          const curr = new Date(pDate);
+          const gap = Math.round((curr - prev) / (1000 * 60 * 60 * 24));
+          gapText = `${gap} days cycle`;
+        }
+        historyHtml += `
+          <div class="period-entry">
+            <span class="period-entry-date">${pDate}</span>
+            <span class="period-entry-gap">${gapText}</span>
+          </div>`;
+      });
+      historyHtml += '</div>';
+      historyContainer.innerHTML = historyHtml;
+    }
   }
 }
 
@@ -944,12 +1097,13 @@ function checkIOSPrompt() {
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
   const isStandalone = window.navigator.standalone === true ||
                        window.matchMedia('(display-mode: standalone)').matches;
-  const dismissed = localStorage.getItem('ff_ios_dismissed');
+  const dismissed = localStorage.getItem('fitflow_ios_dismissed');
 
   if (isIOS && !isStandalone && !dismissed) {
     setTimeout(() => {
-      $('#ios-prompt').classList.remove('hidden');
-    }, 2000);
+      const prompt = $('#ios-prompt');
+      if (prompt) prompt.classList.remove('hidden');
+    }, 2500);
   }
 }
 
@@ -957,40 +1111,72 @@ function checkIOSPrompt() {
    15. EVENT BINDINGS
    ============================================================ */
 function bindEvents() {
-  // Tab navigation
+  // Navigation tabs
   $$('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => showView(btn.dataset.tab));
   });
 
-  // Onboarding
+  // Onboarding submit
   $('#start-btn').addEventListener('click', () => {
     const dateVal = $('#cycle-date').value;
-    const lenVal = parseInt($('#cycle-length').value);
-    if (!dateVal) { showToast('Please enter your last period date'); return; }
-    if (!lenVal || lenVal < 20 || lenVal > 45) { showToast('Cycle length should be 20-45 days'); return; }
+    const lenVal = parseInt($('#cycle-length').value) || 28;
+    if (!dateVal) {
+      showToast('Please select your last period date');
+      return;
+    }
+    if (lenVal < 20 || lenVal > 45) {
+      showToast('Cycle length should be between 20 and 45 days');
+      return;
+    }
 
-    Store.saveCycle({ lastPeriod: dateVal, cycleLength: lenVal });
-    Store.saveSettings({ setupDone: true });
+    Store.saveCycle({ periods: [dateVal], cycleLength: lenVal });
+    Store.saveSettings({ setupDone: true, userName: 'Mili' });
 
     $('#onboarding').classList.add('hidden');
     $('#tab-bar').classList.remove('hidden');
     showView('today');
-    showToast('🎉 Welcome to FitFlow!');
+    showToast('Welcome, Mili.');
   });
+
+  // Period Logging from Dashboard
+  const logPeriodDashboard = $('#log-period-btn');
+  if (logPeriodDashboard) {
+    logPeriodDashboard.addEventListener('click', async () => {
+      const ok = await showConfirm(`Log period start for today (${todayStr()})?`);
+      if (ok) {
+        Store.logNewPeriod(todayStr());
+        showToast('Cycle updated • Entering Menstrual Phase');
+        renderDashboard();
+      }
+    });
+  }
+
+  // Period Logging from Settings
+  const logPeriodSettings = $('#log-period-settings-btn');
+  if (logPeriodSettings) {
+    logPeriodSettings.addEventListener('click', async () => {
+      const ok = await showConfirm(`Log period start for today (${todayStr()})?`);
+      if (ok) {
+        Store.logNewPeriod(todayStr());
+        showToast('Period logged successfully');
+        renderSettings();
+      }
+    });
+  }
 
   // Start workout from dashboard
   $('#start-workout-btn').addEventListener('click', () => {
     showView('workout');
   });
 
-  // Day selector
+  // Day selector in workout view
   $$('.day-sel-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       renderWorkout(parseInt(btn.dataset.day));
     });
   });
 
-  // Set check buttons (delegated)
+  // Exercise checkmark delegation
   $('#exercise-list').addEventListener('click', e => {
     const btn = e.target.closest('.set-check-btn');
     if (!btn) return;
@@ -999,18 +1185,17 @@ function bindEvents() {
     handleSetCheck(ei, si);
   });
 
-  // Auto-save on input change (delegated)
+  // Debounced input change on exercise inputs
   $('#exercise-list').addEventListener('input', e => {
     if (e.target.classList.contains('set-input')) {
-      // Debounced save
       clearTimeout(e.target._saveTimer);
       e.target._saveTimer = setTimeout(() => saveWorkoutState(), 300);
     }
   });
 
-  // Finish workout
+  // Finish workout button
   $('#finish-workout-btn').addEventListener('click', async () => {
-    const ok = await showConfirm('Complete this workout?');
+    const ok = await showConfirm('Complete and record this workout?');
     if (ok) completeWorkout();
   });
 
@@ -1018,36 +1203,39 @@ function bindEvents() {
   $('#timer-skip').addEventListener('click', () => Timer.stop());
   $('#timer-add').addEventListener('click', () => Timer.addTime(30));
 
-  // Progress tabs
+  // Progress sub-tabs
   $$('.ptab-btn').forEach(btn => {
     btn.addEventListener('click', () => renderProgressTab(btn.dataset.ptab));
   });
 
-  // Settings — save cycle
+  // Save cycle manually from settings
   $('#save-cycle-btn').addEventListener('click', () => {
-    const dateVal = $('#s-cycle-date').value;
     const lenVal = parseInt($('#s-cycle-length').value);
-    if (!dateVal) { showToast('Please enter a date'); return; }
-    if (!lenVal || lenVal < 20 || lenVal > 45) { showToast('Invalid cycle length'); return; }
-    Store.saveCycle({ lastPeriod: dateVal, cycleLength: lenVal });
-    showToast('✅ Cycle data updated');
+    if (!lenVal || lenVal < 20 || lenVal > 45) {
+      showToast('Please enter a valid cycle length (20-45 days)');
+      return;
+    }
+    const cycle = Store.getCycle() || { periods: [todayStr()] };
+    cycle.cycleLength = lenVal;
+    Store.saveCycle(cycle);
+    showToast('Cycle length updated');
     if (currentView === 'today') renderDashboard();
   });
 
-  // Settings — export
+  // Export data
   $('#export-btn').addEventListener('click', () => {
     const data = Store.getAllData();
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `fitflow-backup-${todayStr()}.json`;
+    a.download = `fitflow-backup-mili-${todayStr()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('💾 Data exported');
+    showToast('Data exported');
   });
 
-  // Settings — import
+  // Import data
   $('#import-btn').addEventListener('click', () => $('#import-file').click());
   $('#import-file').addEventListener('change', e => {
     const file = e.target.files[0];
@@ -1057,70 +1245,63 @@ function bindEvents() {
       try {
         const data = JSON.parse(ev.target.result);
         Store.importData(data);
-        showToast('✅ Data imported successfully');
+        showToast('Data restored successfully');
         if (currentView === 'today') renderDashboard();
         renderSettings();
-      } catch(err) {
-        showToast('❌ Invalid file format');
+      } catch {
+        showToast('Invalid backup file format');
       }
     };
     reader.readAsText(file);
     e.target.value = '';
   });
 
-  // Settings — reset
+  // Reset data
   $('#reset-btn').addEventListener('click', async () => {
-    const ok = await showConfirm('This will erase ALL your data. Are you sure?');
+    const ok = await showConfirm('This will clear all workout logs and cycle history. Are you sure?');
     if (ok) {
       Store.clearAll();
-      showToast('🗑️ All data cleared');
+      showToast('Data cleared');
       location.reload();
     }
   });
 
-  // iOS prompt close
+  // Close iOS prompt
   $('#ios-prompt-close').addEventListener('click', () => {
     $('#ios-prompt').classList.add('hidden');
-    localStorage.setItem('ff_ios_dismissed', 'true');
+    localStorage.setItem('fitflow_ios_dismissed', 'true');
   });
 }
 
 /* ============================================================
-   16. APP INITIALIZATION
+   16. APPLICATION INITIALIZATION
    ============================================================ */
 function init() {
-  // Register service worker
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
-  // Request persistent storage
   if (navigator.storage && navigator.storage.persist) {
     navigator.storage.persist().catch(() => {});
   }
 
-  // Bind events
   bindEvents();
 
-  // Check setup state
   const settings = Store.getSettings();
   if (settings.setupDone) {
     $('#onboarding').classList.add('hidden');
     $('#tab-bar').classList.remove('hidden');
     showView('today');
   } else {
-    // Show onboarding, hide tab bar
     $('#onboarding').classList.remove('hidden');
     $('#tab-bar').classList.add('hidden');
-    // Set default date to today
-    $('#cycle-date').value = todayStr();
+    const cycleInput = $('#cycle-date');
+    if (cycleInput) cycleInput.value = todayStr();
   }
 
-  // iOS install prompt
   checkIOSPrompt();
 }
 
-// Boot
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
 } else {
