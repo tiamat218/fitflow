@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a3b18a"/>
+      <stop offset="100%" stop-color="#8a9e72"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="#111714"/>
+  <path d="M256 130c0 0-12 6-24 18s-26 30-26 54c0 30 22 52 50 52s50-22 50-52c0-24-14-42-26-54S256 130 256 130z" fill="none" stroke="url(#g)" stroke-width="6" opacity="0.5"/>
+  <path d="M256 170c0 0-6 4-14 14s-16 22-16 36c0 18 14 32 30 32s30-14 30-32c0-14-8-26-16-36S256 170 256 170z" fill="url(#g)" opacity="0.25"/>
+  <text x="256" y="400" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="96" font-weight="700" letter-spacing="-2" fill="url(#g)">FitFlow</text>
+</svg>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FitFlow">
+  <meta name="theme-color" content="#111714">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="app.css">
+  <title>FitFlow</title>
+</head>
+<body>
+  <div id="app">
+
+    <!-- ========== ONBOARDING ========== -->
+    <section id="onboarding" class="view">
+      <div class="onboarding-content">
+        <div class="ob-deco">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="var(--sage)" stroke-width="1.5">
+            <path d="M16 2C10 10 4 18 4 24a12 12 0 0024 0C28 18 22 10 16 2z" opacity="0.4"/>
+            <path d="M16 10v18M11 20c2.5-2 5-1.5 5 1" opacity="0.3"/>
+          </svg>
+        </div>
+        <h1 class="ob-title">FitFlow</h1>
+        <p class="ob-subtitle">Welcome, Mili.<br>Your personal training companion, designed around your body.</p>
+        <div class="ob-form">
+          <div class="form-group">
+            <label for="cycle-date">When did your last period start?</label>
+            <input type="date" id="cycle-date" required>
+          </div>
+          <div class="form-group">
+            <label for="cycle-length">Average cycle length (days)</label>
+            <p class="form-hint">28 days is most common — it's okay to estimate.</p>
+            <input type="number" id="cycle-length" value="28" min="20" max="45" inputmode="numeric">
+          </div>
+          <button id="start-btn" class="btn-primary btn-full">Let's begin</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TODAY / DASHBOARD ========== -->
+    <section id="view-today" class="view hidden">
+      <div class="view-scroll">
+        <div class="greeting-section">
+          <h1 id="greeting-text" class="greeting"></h1>
+          <p id="date-text" class="date-display"></p>
+        </div>
+
+        <!-- Welcome back message (shown dynamically) -->
+        <div id="welcome-back" class="welcome-back-card glass-card" style="display:none">
+          <p id="welcome-back-text"></p>
+        </div>
+
+        <div id="phase-card" class="phase-card glass-card">
+          <div class="phase-top">
+            <div id="phase-dot" class="phase-dot"></div>
+            <div class="phase-info">
+              <span id="phase-name" class="phase-name"></span>
+              <span id="phase-day" class="phase-day-text"></span>
+            </div>
+            <div id="phase-intensity" class="phase-intensity-badge"></div>
+          </div>
+          <p id="phase-tip" class="phase-tip"></p>
+          <div class="phase-bar-container">
+            <div class="phase-bar">
+              <div id="phase-progress" class="phase-bar-fill"></div>
+              <div id="phase-marker" class="phase-marker"></div>
+            </div>
+            <div class="phase-labels">
+              <span class="pl-dot" style="color:#c9a0a0">●</span>
+              <span class="pl-dot" style="color:#a3b18a">●</span>
+              <span class="pl-dot" style="color:#d4b896">●</span>
+              <span class="pl-dot" style="color:#a8a0b8">●</span>
+            </div>
+          </div>
+          <div id="phase-estimated" class="phase-estimated" style="display:none"></div>
+        </div>
+
+        <!-- Period Logging -->
+        <div id="period-action" class="period-action glass-card">
+          <div class="period-action-content">
+            <p id="period-action-text" class="period-action-text"></p>
+            <button id="log-period-btn" class="btn-blush">My period started</button>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card glass-card">
+            <span id="streak-count" class="stat-number">0</span>
+            <span class="stat-label">Streak</span>
+          </div>
+          <div class="stat-card glass-card">
+            <span id="total-workouts" class="stat-number">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat-card glass-card">
+            <span id="this-week" class="stat-number">0</span>
+            <span class="stat-label">This Week</span>
+          </div>
+        </div>
+
+        <div id="next-workout" class="next-workout-card glass-card">
+          <div class="nw-header">
+            <span class="nw-label">NEXT WORKOUT</span>
+            <span id="nw-day-badge" class="day-badge"></span>
+          </div>
+          <h2 id="nw-name" class="nw-name"></h2>
+          <p id="nw-muscles" class="nw-muscles"></p>
+          <button id="start-workout-btn" class="btn-primary btn-full">Start Workout</button>
+        </div>
+
+        <div class="week-section">
+          <span class="week-heading">This Week</span>
+          <div class="dots-row" id="week-dots">
+            <div class="day-dot" data-dow="1"><span class="dot-letter">M</span><span class="dot-circle"></span></div>
+            <div class="day-dot" data-dow="2"><span class="dot-letter">T</span><span class="dot-circle"></span></div>
+            <div class="day-dot" data-dow="3"><span class="dot-letter">W</span><span class="dot-circle"></span></div>
+            <div class="day-dot" data-dow="4"><span class="dot-letter">T</span><span class="dot-circle"></span></div>
+            <div class="day-dot" data-dow="5"><span class="dot-letter">F</span><span class="dot-circle"></span></div>
+            <div class="day-dot" data-dow="6"><span class="dot-letter">S</span><span class="dot-circle"></span></div>
+            <div class="day-dot" data-dow="0"><span class="dot-letter">S</span><span class="dot-circle"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== WORKOUT ========== -->
+    <section id="view-workout" class="view hidden">
+      <div class="view-scroll">
+        <div class="workout-header">
+          <div class="day-selector" id="day-selector">
+            <button class="day-sel-btn active" data-day="0">Day 1</button>
+            <button class="day-sel-btn" data-day="1">Day 2</button>
+            <button class="day-sel-btn" data-day="2">Day 3</button>
+            <button class="day-sel-btn" data-day="3">Day 4</button>
+          </div>
+          <h2 id="workout-title" class="workout-title"></h2>
+          <p id="workout-phase-info" class="workout-phase-info"></p>
+        </div>
+        <div id="exercise-list" class="exercise-list"></div>
+        <button id="finish-workout-btn" class="btn-primary btn-full finish-btn" style="display:none">Complete Workout</button>
+      </div>
+    </section>
+
+    <!-- ========== PROGRESS ========== -->
+    <section id="view-progress" class="view hidden">
+      <div class="view-scroll">
+        <h2 class="view-title">Progress</h2>
+        <div class="progress-tabs">
+          <button class="ptab-btn active" data-ptab="exercises">Exercises</button>
+          <button class="ptab-btn" data-ptab="body">Body</button>
+          <button class="ptab-btn" data-ptab="history">History</button>
+        </div>
+        <div id="progress-content" class="progress-content"></div>
+      </div>
+    </section>
+
+    <!-- ========== SETTINGS ========== -->
+    <section id="view-settings" class="view hidden">
+      <div class="view-scroll">
+        <h2 class="view-title">Settings</h2>
+
+        <div class="settings-section glass-card">
+          <h3 class="settings-heading">Cycle Tracking</h3>
+          <button id="log-period-settings-btn" class="btn-blush btn-full">Log Period Start</button>
+          <div class="setting-row" style="margin-top:16px">
+            <label for="s-cycle-length">Cycle Length (days)</label>
+            <p class="form-hint">Auto-calculated when you log 2+ periods.</p>
+            <input type="number" id="s-cycle-length" min="20" max="45" inputmode="numeric">
+          </div>
+          <button id="save-cycle-btn" class="btn-secondary btn-full">Update Manually</button>
+          <div id="period-history" class="period-history"></div>
+        </div>
+
+        <div class="settings-section glass-card">
+          <h3 class="settings-heading">Your Data</h3>
+          <button id="export-btn" class="btn-secondary btn-full">Export All Data</button>
+          <button id="import-btn" class="btn-secondary btn-full">Import Data</button>
+          <input type="file" id="import-file" accept=".json" style="display:none">
+          <button id="reset-btn" class="btn-danger btn-full">Reset Everything</button>
+        </div>
+
+        <div class="settings-section glass-card">
+          <h3 class="settings-heading">About</h3>
+          <p class="about-text">FitFlow v1.0</p>
+          <p class="about-text">Science-backed training synced to your cycle. Based on research by Schoenfeld, Contreras, and Dr. Stacy Sims.</p>
+          <p class="about-text muted">Built with care.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TAB BAR ========== -->
+    <nav id="tab-bar" class="tab-bar hidden">
+      <button class="tab-btn active" data-tab="today">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span class="tab-label">Today</span>
+      </button>
+      <button class="tab-btn" data-tab="workout">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29z"/></svg>
+        <span class="tab-label">Workout</span>
+      </button>
+      <button class="tab-btn" data-tab="progress">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
+        <span class="tab-label">Progress</span>
+      </button>
+      <button class="tab-btn" data-tab="settings">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z"/></svg>
+        <span class="tab-label">Settings</span>
+      </button>
+    </nav>
+
+    <!-- ========== REST TIMER OVERLAY ========== -->
+    <div id="timer-overlay" class="timer-overlay hidden">
+      <div class="timer-container">
+        <svg class="timer-ring" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(163,177,138,0.1)" stroke-width="5"/>
+          <circle id="timer-progress" cx="100" cy="100" r="90" fill="none" stroke="url(#tg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+          <defs><linearGradient id="tg"><stop offset="0%" stop-color="#a3b18a"/><stop offset="100%" stop-color="#c9a0a0"/></linearGradient></defs>
+        </svg>
+        <div class="timer-center">
+          <span id="timer-time" class="timer-time">1:30</span>
+          <span class="timer-label">REST</span>
+        </div>
+        <div class="timer-controls">
+          <button id="timer-skip" class="timer-btn">Skip</button>
+          <button id="timer-add" class="timer-btn">+30s</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== TOAST ========== -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ========== iOS INSTALL PROMPT ========== -->
+    <div id="ios-prompt" class="ios-prompt hidden">
+      <div class="ios-prompt-inner glass-card">
+        <button id="ios-prompt-close" class="ios-close">&times;</button>
+        <strong>Install FitFlow</strong>
+        <p>Tap the share button then <strong>"Add to Home Screen"</strong> for the best experience.</p>
+      </div>
+    </div>
+
+    <!-- ========== CONFIRM MODAL ========== -->
+    <div id="confirm-modal" class="modal-overlay hidden">
+      <div class="modal-box glass-card">
+        <p id="confirm-text"></p>
+        <div class="modal-actions">
+          <button id="confirm-cancel" class="btn-secondary">Cancel</button>
+          <button id="confirm-ok" class="btn-danger">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

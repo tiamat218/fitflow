@@ -1,0 +1,21 @@
+{
+  "name": "FitFlow — Smart Training Companion",
+  "short_name": "FitFlow",
+  "start_url": "./index.html",
+  "scope": ".",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#111714",
+  "theme_color": "#111714",
+  "description": "Science-backed 4-day workout split synced to your menstrual cycle.",
+  "categories": ["fitness", "health", "lifestyle"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
